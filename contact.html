@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตารางออกตรวจและนัดหมาย</title>
+<meta name="claude:search" content="หน้าตารางออกตรวจของแพทย์ใน 3 โรงพยาบาล แสดงวันนี้ตรวจที่ไหน ช่องทางนัดหมายทาง LINE และโทรศัพท์ สิ่งที่ควรเตรียมมาในวันตรวจ คำถามก่อนตัดสินใจผ่าตัด และคำถามที่พบบ่อย">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="nav">
+ <div class="in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#fff"/><g fill="#0b3fa8"><rect x="12" y="5" width="10" height="4" rx="2"/><rect x="11" y="11" width="12" height="4" rx="2"/><rect x="11" y="17" width="12" height="4" rx="2"/><rect x="12" y="23" width="10" height="5" rx="2.5"/></g><rect x="11" y="15.3" width="12" height="1.4" fill="#e2412b"/></svg>รู้โรคหลัง Bangkok Spine</a>
+  <nav aria-label="เมนูหลัก">
+   <a href="index.html">ความรู้โรคหลัง</a>
+   <a href="doctor.html">ประวัติแพทย์</a>
+   <a href="contact.html" aria-current="page">ตารางออกตรวจ · นัดหมาย</a>
+  </nav>
+ </div>
+</header>
+
+<style>
+.chero{background:var(--deep);color:#fff}
+.chero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+.today{background:#fff;color:#0d1b3d;border-radius:20px;padding:22px}
+.today .d{font-family:Prompt,sans-serif;color:var(--red);font-weight:600}
+.today h2{font-size:clamp(24px,3vw,32px);margin:4px 0 6px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px}
+.week div{border-radius:10px;padding:8px 4px;text-align:center;font-size:13px;background:#eef3fc;color:#4a5878}
+.week div b{display:block;font-family:Prompt,sans-serif;font-size:15px;color:#0d1b3d}
+.week div.on{background:#0b3fa8;color:#d3ddf5}.week div.on b{color:#fff}
+.week div.now{outline:3px solid var(--red);outline-offset:1px}
+.ways{display:grid;gap:10px;margin-top:20px}
+.ways a{display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:14px;padding:16px 18px;text-decoration:none;font-weight:600;font-size:18px;min-height:60px}
+.ways small{font-weight:400;font-size:14px;opacity:.85}
+@media(max-width:820px){.chero .in{grid-template-columns:1fr}}
+</style>
+<section class="band chero">
+ <div class="in">
+  <div>
+   <span class="tag">นัดหมายอาจารย์</span>
+   <h1 style="margin-top:14px">ตารางออกตรวจ อ.นพ.เทวเจษฎา</h1>
+   <p style="color:#d3ddf5">ออกตรวจ 3 โรงพยาบาล 7 วันต่อสัปดาห์ ทักเลขาทาง LINE หรือโทรเพื่อจองคิวก่อนเดินทาง</p>
+   <div class="ways">
+    <a href="https://line.me/R/ti/p/%40067fgrck" style="background:#06c755;color:#fff">LINE รู้โรคหลัง (BANGKOK SPINE) <small>@067fgrck</small></a>
+    <a href="tel:0955599950" style="background:#fff;color:#0b2a6f">โทรหาเลขา 09-555-999-50 <small>นัดหมาย · สอบถาม</small></a>
+    <a href="https://www.facebook.com/Dr.TewajetsadaParuang/" style="background:rgba(255,255,255,.1);color:#fff">ส่งข้อความทาง Facebook <small>รู้โรคหลัง Bangkok Spine</small></a>
+   </div>
+  </div>
+  <div class="today" aria-live="polite">
+   <div class="d" id="tdate"></div>
+   <h2 id="twhere"></h2>
+   <p class="small" id="ttime" style="margin:0;color:#4a5878"></p>
+   <div class="week" id="week"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>ตารางประจำสัปดาห์</h2>
+  <div class="scroll">
+  <table class="sched stack">
+   <thead><tr><th>โรงพยาบาล</th><th>วัน</th><th>เวลา</th><th>จุดตรวจ</th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table>
+  </div>
+  <p class="note" style="margin-top:14px">ตารางอาจเปลี่ยนในวันหยุดนักขัตฤกษ์หรือช่วงประชุมวิชาการ กรุณายืนยันกับเลขาก่อนเดินทาง · รพ.เมดพาร์ค โทร 02-023-3333</p>
+ </div>
+</section>
+
+<style>
+.prep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.prep ol{margin:0;padding-left:22px;display:grid;gap:10px}
+.prep li{padding-left:4px}
+.qs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.qs li{background:rgba(255,255,255,.08);border-radius:12px;padding:14px 16px}
+@media(max-width:820px){.prep{grid-template-columns:1fr}}
+</style>
+<section class="band" style="background:var(--pale)">
+ <div class="in prep">
+  <div>
+   <h2>เตรียมตัวก่อนมาพบแพทย์</h2>
+   <ol>
+    <li>ผล MRI, CT หรือเอกซเรย์เดิม (แผ่นซีดีหรือลิงก์ภาพ) และใบรายงานผล</li>
+    <li>รายชื่อยาที่ใช้อยู่ รวมถึงยาละลายลิ่มเลือดและยาเบาหวาน</li>
+    <li>จดอาการ: ปวดตรงไหน ร้าวไปทางไหน เป็นมานานเท่าไหร่ อะไรทำให้ดีขึ้นหรือแย่ลง</li>
+    <li>ประวัติการรักษาที่ผ่านมา เช่น กายภาพ ฉีดยา หรือเคยผ่าตัด</li>
+    <li>ใส่เสื้อผ้าที่เคลื่อนไหวสะดวกสำหรับตรวจร่างกาย</li>
+   </ol>
+  </div>
+  <div class="blue" style="border-radius:20px;padding:24px">
+   <h2 style="font-size:clamp(22px,2.6vw,28px)">คำถามที่ควรถามก่อนตัดสินใจผ่าตัด</h2>
+   <ul class="qs">
+    <li>อาการของฉันเกิดจากอะไร และผลตรวจภาพตรงกับอาการหรือไม่</li>
+    <li>ถ้ายังไม่ผ่าตัด มีทางเลือกอะไรอีก และรอได้นานแค่ไหน</li>
+    <li>วิธีผ่าตัดที่เหมาะกับฉันคือแบบไหน ทำไม</li>
+    <li>ความเสี่ยงและโอกาสที่อาการจะดีขึ้นในกรณีของฉัน</li>
+    <li>ต้องนอนโรงพยาบาลกี่วัน กลับไปทำงานหรือออกกำลังกายได้เมื่อไหร่</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in" style="max-width:900px">
+  <h2>คำถามที่พบบ่อย</h2>
+  <div id="faq"></div>
+  <p class="note" style="margin-top:20px">ข้อมูลนี้เป็นความรู้ทั่วไป การรักษาจริงขึ้นกับการตรวจประเมินเป็นรายบุคคล</p>
+ </div>
+</section>
+
+<footer class="band foot">
+ <div class="in grid">
+  <div><b style="color:#fff;font-family:Prompt,sans-serif">รู้โรคหลัง Bangkok Spine /and Brain</b><p class="small" style="margin-top:6px">ความรู้โดย อ.นพ.เทวเจษฎา ภาเรือง ประสาทศัลยแพทย์ด้านกระดูกสันหลังและสมอง</p></div>
+  <div><b style="color:#fff">ติดต่อ</b><p class="small" style="margin-top:6px">โทร 09-555-999-50<br>LINE @067fgrck</p></div>
+  <div><b style="color:#fff">หน้าในเว็บ</b><p class="small" style="margin-top:6px"><a href="index.html">ความรู้โรคหลัง</a><br><a href="doctor.html">ประวัติแพทย์</a><br><a href="contact.html">ตารางออกตรวจ · นัดหมาย</a></p></div>
+ </div>
+</footer>
+
+<script>
+{
+const sch=[
+ {h:'รพ.เมดพาร์ค',days:[1,2,4,5],t:'16.30–19.00 น.',p:'ศูนย์ศัลยกรรมระบบประสาท ชั้น 5 Counter D'},
+ {h:'รพ.เมดพาร์ค',days:[6],t:'13.00–16.00 น.',p:'ศูนย์ศัลยกรรมระบบประสาท ชั้น 5 Counter D'},
+ {h:'รพ.พญาไท 1',days:[6],t:'9.00–13.00 น.',p:'สอบถามจุดตรวจกับเลขา'},
+ {h:'รพ.กรุงเทพ',days:[0],t:'9.00–13.00 น.',p:'ศูนย์กระดูกสันหลัง'}
+];
+const dn=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const ds=['อา','จ','อ','พ','พฤ','ศ','ส'];
+const now=new Date(),wd=now.getDay();
+const at=d=>sch.filter(s=>s.days.includes(d));
+const dayTxt=s=>s.days.map(d=>ds[d]+'.').join(' ');
+document.getElementById('rows').innerHTML=sch.map(s=>`<tr class="${s.days.includes(wd)?'today':''}"><td><b>${s.h}</b></td><td>${dayTxt(s)}</td><td>${s.t}</td><td>${s.p}</td></tr>`).join('');
+const fmt=now.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long'});
+const td=at(wd);
+document.getElementById('tdate').textContent='วันนี้ '+fmt;
+if(td.length){
+ document.getElementById('twhere').textContent='ออกตรวจที่ '+td.map(s=>s.h).join(' และ ');
+ document.getElementById('ttime').textContent=td.map(s=>`${s.h} ${s.t}`).join(' · ');
+}else{
+ let n=1;while(!at((wd+n)%7).length)n++;
+ const nx=at((wd+n)%7);
+ document.getElementById('twhere').textContent='วันนี้ไม่มีตรวจ';
+ document.getElementById('ttime').textContent=`ครั้งถัดไปวัน${dn[(wd+n)%7]} ที่ `+nx.map(s=>`${s.h} ${s.t}`).join(' · ');
+}
+document.getElementById('week').innerHTML=[1,2,3,4,5,6,0].map(d=>{const a=at(d);return `<div class="${a.length?'on':''} ${d===wd?'now':''}"><b>${ds[d]}</b>${a.length?a.map(s=>s.h.replace('รพ.','')).join('/'):'—'}</div>`}).join('');
+const faq=[
+ ['ต้องมีใบส่งตัวหรือผล MRI ก่อนมาพบไหม','ไม่จำเป็น แต่ถ้ามีผลตรวจภาพเดิมให้นำมาด้วย จะช่วยให้ประเมินได้เร็วขึ้นและอาจไม่ต้องตรวจซ้ำ'],
+ ['ปวดหลังแบบไหนควรรีบมาพบแพทย์','มีชาหรืออ่อนแรงร้าวลงขาหรือแขน เดินได้ไม่ไกล กลั้นปัสสาวะหรืออุจจาระไม่ได้ หรือปวดต่อเนื่องหลายสัปดาห์แม้ดูแลตัวเองแล้ว'],
+ ['มาพบแพทย์แล้วต้องผ่าตัดทุกคนไหม','ไม่ใช่ ผู้ป่วยส่วนใหญ่เริ่มจากยา กายภาพ หรือฉีดยา การผ่าตัดพิจารณาเมื่อมีข้อบ่งชี้ชัดเจนเท่านั้น'],
+ ['ผ่าตัดส่องกล้องต่างจากผ่าตัดแบบเปิดอย่างไร','แผลเล็กกว่า กล้ามเนื้อบาดเจ็บน้อยกว่า มักลุกเดินได้เร็ว แต่ไม่ได้เหมาะกับทุกโรค แพทย์จะเลือกวิธีตามผลตรวจของแต่ละคน'],
+ ['หลังผ่าตัดพักฟื้นนานแค่ไหน','ขึ้นกับวิธีผ่าตัดและงานที่ทำ ผ่าตัดแผลเล็กหลายรายกลับบ้านได้ภายในไม่กี่วัน การกลับไปทำงานหนักหรือออกกำลังกายจะค่อยๆ เพิ่มตามการประเมิน'],
+ ['ชาวต่างชาติมาตรวจได้ไหม','ได้ อาจารย์ให้คำปรึกษาเป็นภาษาอังกฤษได้ Consultation in English is available.']
+];
+document.getElementById('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
