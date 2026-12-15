@@ -6,14 +6,14 @@
 <title>ตารางออกตรวจและนัดหมาย</title>
 <meta name="claude:search" content="หน้าตารางออกตรวจของแพทย์ใน 3 โรงพยาบาล แสดงวันนี้ตรวจที่ไหน ช่องทางนัดหมายทาง LINE และโทรศัพท์ สิ่งที่ควรเตรียมมาในวันตรวจ คำถามก่อนตัดสินใจผ่าตัด และคำถามที่พบบ่อย">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=Noto+Serif+Thai:wght@500;600&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 
 <header class="nav">
  <div class="in">
-  <a class="brand" href="index.html"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#fff"/><g fill="#0b3fa8"><rect x="12" y="5" width="10" height="4" rx="2"/><rect x="11" y="11" width="12" height="4" rx="2"/><rect x="11" y="17" width="12" height="4" rx="2"/><rect x="12" y="23" width="10" height="5" rx="2.5"/></g><rect x="11" y="15.3" width="12" height="1.4" fill="#e2412b"/></svg>รู้โรคหลัง Bangkok Spine</a>
+  <a class="brand" href="index.html"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#e3effc"/><g fill="#1f6fd1"><rect x="12" y="5" width="10" height="4" rx="2"/><rect x="11" y="11" width="12" height="4" rx="2"/><rect x="11" y="17" width="12" height="4" rx="2"/><rect x="12" y="23" width="10" height="5" rx="2.5"/></g><rect x="11" y="15.3" width="12" height="1.4" fill="#e2412b"/></svg>รู้โรคหลัง Bangkok Spine</a>
   <nav aria-label="เมนูหลัก">
    <a href="index.html">ความรู้โรคหลัง</a>
    <a href="doctor.html">ประวัติแพทย์</a>
@@ -23,15 +23,15 @@
 </header>
 
 <style>
-.chero{background:var(--deep);color:#fff}
+.chero{background:linear-gradient(180deg,#e2effc,#f7fbff 70%,#ffffff)}
 .chero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
-.today{background:#fff;color:#0d1b3d;border-radius:20px;padding:22px}
+.today{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 30px rgba(31,111,209,.08);border-radius:20px;padding:22px}
 .today .d{font-family:Prompt,sans-serif;color:var(--red);font-weight:600}
 .today h2{font-size:clamp(24px,3vw,32px);margin:4px 0 6px}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px}
 .week div{border-radius:10px;padding:8px 4px;text-align:center;font-size:13px;background:#eef3fc;color:#4a5878}
 .week div b{display:block;font-family:Prompt,sans-serif;font-size:15px;color:#0d1b3d}
-.week div.on{background:#0b3fa8;color:#d3ddf5}.week div.on b{color:#fff}
+.week div.on{background:#1f6fd1;color:#dbeafb}.week div.on b{color:#fff}
 .week div.now{outline:3px solid var(--red);outline-offset:1px}
 .ways{display:grid;gap:10px;margin-top:20px}
 .ways a{display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:14px;padding:16px 18px;text-decoration:none;font-weight:600;font-size:18px;min-height:60px}
@@ -43,11 +43,11 @@
   <div>
    <span class="tag">นัดหมายอาจารย์</span>
    <h1 style="margin-top:14px">ตารางออกตรวจ อ.นพ.เทวเจษฎา</h1>
-   <p style="color:#d3ddf5">ออกตรวจ 3 โรงพยาบาล 7 วันต่อสัปดาห์ ทักเลขาทาง LINE หรือโทรเพื่อจองคิวก่อนเดินทาง</p>
+   <p class="muted">ออกตรวจ 3 โรงพยาบาล 7 วันต่อสัปดาห์ ทักเลขาทาง LINE หรือโทรเพื่อจองคิวก่อนเดินทาง</p>
    <div class="ways">
     <a href="https://line.me/R/ti/p/%40067fgrck" style="background:#06c755;color:#fff">LINE รู้โรคหลัง (BANGKOK SPINE) <small>@067fgrck</small></a>
-    <a href="tel:0955599950" style="background:#fff;color:#0b2a6f">โทรหาเลขา 09-555-999-50 <small>นัดหมาย · สอบถาม</small></a>
-    <a href="https://www.facebook.com/Dr.TewajetsadaParuang/" style="background:rgba(255,255,255,.1);color:#fff">ส่งข้อความทาง Facebook <small>รู้โรคหลัง Bangkok Spine</small></a>
+    <a href="tel:0955599950" style="background:#fff;color:#0f2a4a;border:1px solid var(--line)">โทรหาเลขา 09-555-999-50 <small>นัดหมาย · สอบถาม</small></a>
+    <a href="https://www.facebook.com/Dr.TewajetsadaParuang/" style="background:#1f6fd1;color:#fff">ส่งข้อความทาง Facebook <small>รู้โรคหลัง Bangkok Spine</small></a>
    </div>
   </div>
   <div class="today" aria-live="polite">
@@ -77,7 +77,7 @@
 .prep ol{margin:0;padding-left:22px;display:grid;gap:10px}
 .prep li{padding-left:4px}
 .qs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.qs li{background:rgba(255,255,255,.08);border-radius:12px;padding:14px 16px}
+.qs li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 @media(max-width:820px){.prep{grid-template-columns:1fr}}
 </style>
 <section class="band" style="background:var(--pale)">
@@ -115,9 +115,9 @@
 
 <footer class="band foot">
  <div class="in grid">
-  <div><b style="color:#fff;font-family:Prompt,sans-serif">รู้โรคหลัง Bangkok Spine /and Brain</b><p class="small" style="margin-top:6px">ความรู้โดย อ.นพ.เทวเจษฎา ภาเรือง ประสาทศัลยแพทย์ด้านกระดูกสันหลังและสมอง</p></div>
-  <div><b style="color:#fff">ติดต่อ</b><p class="small" style="margin-top:6px">โทร 09-555-999-50<br>LINE @067fgrck</p></div>
-  <div><b style="color:#fff">หน้าในเว็บ</b><p class="small" style="margin-top:6px"><a href="index.html">ความรู้โรคหลัง</a><br><a href="doctor.html">ประวัติแพทย์</a><br><a href="contact.html">ตารางออกตรวจ · นัดหมาย</a></p></div>
+  <div><b style="font-family:'Noto Serif Thai',serif">รู้โรคหลัง Bangkok Spine /and Brain</b><p class="small" style="margin-top:6px">ความรู้โดย อ.นพ.เทวเจษฎา ภาเรือง ประสาทศัลยแพทย์ด้านกระดูกสันหลังและสมอง</p></div>
+  <div><b>ติดต่อ</b><p class="small" style="margin-top:6px">โทร 09-555-999-50<br>LINE @067fgrck</p></div>
+  <div><b>หน้าในเว็บ</b><p class="small" style="margin-top:6px"><a href="index.html">ความรู้โรคหลัง</a><br><a href="doctor.html">ประวัติแพทย์</a><br><a href="contact.html">ตารางออกตรวจ · นัดหมาย</a></p></div>
  </div>
 </footer>
 
