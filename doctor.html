@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=Noto+Serif+Thai:wght@500;600&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="img.css">
 </head>
 <body>
 
@@ -26,7 +27,7 @@
 .dhero{background:linear-gradient(180deg,#e2effc,#f7fbff 70%,#ffffff);position:relative;overflow:hidden}
 .dhero::after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:linear-gradient(90deg,#111 0 33.3%,#dd0000 0 66.6%,#ffce00 0)}
 .dhero .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:center}
-.portrait{aspect-ratio:4/5;border-radius:24px;background:linear-gradient(160deg,#d6e8fb,#a9cbef);position:relative;overflow:hidden;display:grid;place-items:end center}
+.portrait{aspect-ratio:4/5;box-shadow:0 18px 40px rgba(15,42,74,.16);border-radius:24px;background:linear-gradient(160deg,#d6e8fb,#a9cbef);position:relative;overflow:hidden;display:grid;place-items:end center}
 .portrait svg{width:78%;height:auto}
 .portrait .cap{position:absolute;left:16px;top:16px;background:rgba(0,0,0,.35);color:#fff;font-size:13px;padding:4px 10px;border-radius:999px}
 .dhero p{color:var(--soft);font-size:18px}
@@ -39,14 +40,12 @@
 </style>
 <section class="band dhero">
  <div class="in">
-  <div class="portrait">
-   <span class="cap">รูปอาจารย์ (จะใส่ภาพจริง)</span>
-   <svg viewBox="0 0 300 330" aria-hidden="true"><circle cx="150" cy="105" r="62" fill="#c9d6f3"/><path d="M30 330c8-90 58-140 120-140s112 50 120 140z" fill="#f4f7fd"/><path d="M118 196l32 70 32-70" fill="#0b3fa8"/><path d="M96 205c-4 40 4 80 18 125M204 205c4 40-4 80-18 125" stroke="#c9d6f3" stroke-width="6" fill="none"/></svg>
-  </div>
+  <div class="portrait ph-big" role="img" aria-label="อาจารย์ นายแพทย์เทวเจษฎา ภาเรือง"></div>
   <div>
    <span class="tag">ประสาทศัลยแพทย์ ด้านกระดูกสันหลังและสมอง</span>
    <h1 style="margin-top:14px">อาจารย์ นายแพทย์เทวเจษฎา ภาเรือง</h1>
    <p style="margin-bottom:6px">Dr. Tewajetsada Paruang, M.D.</p>
+   <p style="margin-bottom:14px;font-weight:600;color:var(--blue)">ปัจจุบัน: กรรมการสมาคมผ่าตัดกระดูกสันหลังแห่งประเทศไทย ราชวิทยาลัยประสาทศัลยแพทย์แห่งประเทศไทย</p>
    <p>ผ่านการฝึกอบรมเฉพาะทางด้านศัลยกรรมกระดูกสันหลังที่ Technical University of Munich (TUM) ประเทศเยอรมนี และนำเทคนิคการผ่าตัดแผลเล็กกลับมาดูแลผู้ป่วยในประเทศไทย</p>
    <p style="background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);padding:12px 16px;border-radius:0 12px 12px 0;color:var(--ink)">ถ้ากินยาและทำกายภาพแล้วอาการไม่ดีขึ้น และกำลังตัดสินใจผ่าตัด ปรึกษาอาจารย์ก่อนเลือกวิธีผ่าตัด</p>
    <div class="facts">
@@ -128,7 +127,7 @@
  <div class="in aca">
   <div>
    <h2>งานวิชาการและการถ่ายทอดความรู้</h2>
-   <p>นอกจากดูแลผู้ป่วย อาจารย์ร่วมงานกับสมาคมผ่าตัดกระดูกสันหลังแห่งประเทศไทยทุกปี เพื่อส่งต่อความรู้ให้แพทย์รุ่นถัดไป และให้ความรู้ประชาชนผ่านเพจรู้โรคหลังทุกวัน</p>
+   <p>ปัจจุบันอาจารย์เป็นกรรมการสมาคมผ่าตัดกระดูกสันหลังแห่งประเทศไทย ราชวิทยาลัยประสาทศัลยแพทย์แห่งประเทศไทย ร่วมงานกับสมาคมทุกปี เพื่อส่งต่อความรู้ให้แพทย์รุ่นถัดไป และให้ความรู้ประชาชนผ่านเพจรู้โรคหลังทุกวัน</p>
    <a class="btn ghost" href="https://www.medparkhospital.com/en-US/medpark-stories/minimally-invasive-spine-surgery" style="color:var(--blue)">อ่านบทสัมภาษณ์ใน MedPark Stories</a>
   </div>
   <div class="talk">
@@ -139,6 +138,30 @@
     <li>การผ่าตัดส่องกล้องเอ็นโดสโคปในตำแหน่งเสี่ยงบริเวณคอ</li>
     <li>เทคนิคการผ่าตัดด้วยอุปกรณ์สมัยใหม่</li>
    </ul>
+  </div>
+ </div>
+</section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+.gal a{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;transition:border-color .15s,box-shadow .15s}
+.gal a:hover{border-color:#9fc3ea;box-shadow:0 8px 24px rgba(31,111,209,.12)}
+.gal .k{font-size:13px;font-weight:600;color:var(--blue)}
+.gal b{font-family:"Noto Serif Thai",serif;font-size:19px}
+.gal span.d{color:var(--soft);font-size:15px}
+.gal .go{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:var(--blue)}
+</style>
+<section class="band" style="background:var(--pale)">
+ <div class="in">
+  <span class="tag">อาจารย์กับผู้ป่วยและงานวิชาการ</span>
+  <h2 style="margin-top:12px">ดูอาจารย์ทำงานจริง ทั้งในห้องตรวจ ห้องผ่าตัด และเวทีวิชาการ</h2>
+  <p class="muted">อาจารย์ออกตรวจ 3 โรงพยาบาลทุกวัน และบันทึกเรื่องราวการดูแลผู้ป่วยไว้ในเพจรู้โรคหลัง กดดูรูปและคลิปได้ตามช่องทางด้านล่าง</p>
+  <div class="gal">
+   <a href="https://www.facebook.com/Dr.TewajetsadaParuang/photos" target="_blank" rel="noopener"><span class="k">Facebook · รูปภาพ</span><b>รูปอาจารย์กับผู้ป่วยและทีมงาน</b><span class="d">ภาพจากห้องตรวจ งานบรรยาย และกิจกรรมของเพจ</span><span class="go">ดูรูปทั้งหมด →</span></a>
+   <a href="https://www.facebook.com/Dr.TewajetsadaParuang/reels/" target="_blank" rel="noopener"><span class="k">Facebook · Reels</span><b>คลิปเรื่องเล่าจากผู้ป่วย</b><span class="d">ผู้ป่วยเล่าประสบการณ์ก่อนและหลังรักษากับอาจารย์</span><span class="go">ดูคลิป →</span></a>
+   <a href="https://www.tiktok.com/@bangkokspine" target="_blank" rel="noopener"><span class="k">TikTok · @bangkokspine</span><b>คลิปหมอและคนไข้</b><span class="d">คลิปสั้นอาจารย์ตอบคำถามและพูดคุยกับผู้ป่วย</span><span class="go">ดูบน TikTok →</span></a>
+   <a href="https://www.instagram.com/bangkok.spine/" target="_blank" rel="noopener"><span class="k">Instagram · @bangkok.spine</span><b>ภาพและสตอรี่ล่าสุด</b><span class="d">อัปเดตงานประจำวันและความรู้แบบสั้น</span><span class="go">ดูบน Instagram →</span></a>
+   <a href="https://www.medparkhospital.com/en-US/medpark-stories/minimally-invasive-spine-surgery" target="_blank" rel="noopener"><span class="k">บทสัมภาษณ์ · รพ.เมดพาร์ค</span><b>อาจารย์อธิบายการผ่าตัดแผลเล็ก</b><span class="d">MedPark Stories: Minimally Invasive Spine Surgery</span><span class="go">อ่านบทความ →</span></a>
   </div>
  </div>
 </section>
@@ -172,6 +195,7 @@ const tl=[
  ['แพทย์ประจำบ้านประสาทศัลยศาสตร์','โรงพยาบาลศิริราช มหาวิทยาลัยมหิดล',''],
  ['วุฒิบัตรผู้เชี่ยวชาญ สาขาประสาทศัลยศาสตร์','Thai Board of Neurological Surgery',''],
  ['Clinical Spinal Fellowship','Technical University of Munich ประเทศเยอรมนี — ฝึกอบรมเฉพาะทางศัลยกรรมกระดูกสันหลังและประสาทศัลยศาสตร์','de'],
+ ['กรรมการสมาคมผ่าตัดกระดูกสันหลังแห่งประเทศไทย ราชวิทยาลัยประสาทศัลยแพทย์แห่งประเทศไทย (ปัจจุบัน)','ร่วมจัดประชุมวิชาการและเป็นวิทยากรถ่ายทอดเทคนิคผ่าตัดกระดูกสันหลังให้แพทย์ทั่วประเทศ','de'],
  ['ประสาทศัลยแพทย์ด้านกระดูกสันหลัง (ปัจจุบัน)','รพ.เมดพาร์ค · รพ.พญาไท 1 · รพ.กรุงเทพ (ศูนย์กระดูกสันหลัง)','']
 ];
 document.getElementById('tl').innerHTML=tl.map(([h,p,c])=>`<li class="${c}"><div class="x"><h3>${h}</h3><p>${p}</p></div></li>`).join('');
