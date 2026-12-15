@@ -109,6 +109,34 @@
 </section>
 
 <style>
+.decide{background:var(--red);color:#fff}
+.decide .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.decide p{color:#ffe3dd}
+.why{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.why li{background:rgba(255,255,255,.14);border-radius:14px;padding:14px 18px}
+.why b{display:block;font-family:Prompt,sans-serif;font-size:17px}
+@media(max-width:820px){.decide .in{grid-template-columns:1fr}}
+</style>
+<section class="band decide" id="decide">
+ <div class="in">
+  <div>
+   <h2>กินยา ทำกายภาพแล้วไม่ดีขึ้น ถึงเวลาตัดสินใจผ่าตัด ให้อาจารย์เทวเจษฎาดูแล</h2>
+   <p>การผ่าตัดกระดูกสันหลังเป็นการตัดสินใจครั้งสำคัญ ควรเลือกประสาทศัลยแพทย์ที่ผ่าตัดกระดูกสันหลังเป็นงานหลัก และผ่านการฝึกอบรมเฉพาะทางจากเยอรมนี</p>
+   <div class="row">
+    <a class="btn white" href="contact.html">นัดปรึกษาอาจารย์</a>
+    <a class="btn ghost" href="doctor.html" style="color:#fff">ดูประวัติอาจารย์</a>
+   </div>
+  </div>
+  <ul class="why">
+   <li><b>ฝึกอบรมกระดูกสันหลังที่มิวนิก ประเทศเยอรมนี</b>Clinical Spinal Fellowship ที่ Technical University of Munich</li>
+   <li><b>ผ่าตัดแผลเล็กเป็นหลัก</b>ส่องกล้องเอ็นโดสโคปและกล้องจุลทรรศน์ เมื่อเหมาะกับโรคของผู้ป่วย</li>
+   <li><b>ใช้ระบบความปลอดภัยระหว่างผ่าตัด</b>ระบบนำวิถีสามมิติและระบบเฝ้าระวังเส้นประสาท</li>
+   <li><b>วิทยากรของสมาคมผ่าตัดกระดูกสันหลังฯ</b>ถ่ายทอดเทคนิคผ่าตัดให้แพทย์ทั่วประเทศ</li>
+  </ul>
+ </div>
+</section>
+
+<style>
 .cats{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
 .cats button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .cats button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
