@@ -74,8 +74,8 @@
 </section>
 
 <style>
-.hosp{display:flex;align-items:center;gap:12px}.hb{flex:none;width:58px;height:58px;border-radius:14px;background:#fff;border:1.5px solid var(--line);box-shadow:0 2px 8px rgba(15,42,74,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.hb svg{width:24px;height:24px}.hb i{font-style:normal;font-size:10.5px;font-weight:600;color:var(--blue);line-height:1;white-space:nowrap}
-@media(max-width:600px){.sched.stack tr{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:4px;padding:14px 12px;border-bottom:1px solid var(--line)}.sched.stack td{display:block;padding:0;border:0}.sched.stack td::before{content:none}.sched.stack td:nth-child(1){grid-column:1/-1;font-size:17px;margin-bottom:6px}.sched.stack td:nth-child(2){font-weight:600;color:var(--blue);padding-left:70px}.sched.stack td:nth-child(4){grid-column:1/-1;color:var(--soft);font-size:14px;padding-left:70px}.sched.stack tr.today{background:#eaf4fd;box-shadow:inset 4px 0 var(--blue);border-radius:8px}.sched.stack tr.today td{background:none;box-shadow:none}}
+.hosp{display:flex;align-items:center;gap:12px}.hb{flex:none;width:104px;height:58px;border-radius:14px;background:#fff;border:1.5px solid var(--line);box-shadow:0 2px 8px rgba(15,42,74,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.hb svg{width:24px;height:24px}.hb img{max-width:86px;max-height:38px;object-fit:contain}.hb:has(img) svg,.hb:has(img) i{display:none}.hb i{font-style:normal;font-size:10.5px;font-weight:600;color:var(--blue);line-height:1;white-space:nowrap}
+@media(max-width:600px){.sched.stack tr{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:4px;padding:14px 12px;border-bottom:1px solid var(--line)}.sched.stack td{display:block;padding:0;border:0}.sched.stack td::before{content:none}.sched.stack td:nth-child(1){grid-column:1/-1;font-size:17px;margin-bottom:6px}.sched.stack td:nth-child(2){font-weight:600;color:var(--blue);padding-left:116px}.sched.stack td:nth-child(4){grid-column:1/-1;color:var(--soft);font-size:14px;padding-left:116px}.sched.stack tr.today{background:#eaf4fd;box-shadow:inset 4px 0 var(--blue);border-radius:8px}.sched.stack tr.today td{background:none;box-shadow:none}}
 .prep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
 .prep ol{margin:0;padding-left:22px;display:grid;gap:10px}
 .prep li{padding-left:4px}
@@ -127,17 +127,17 @@
 <script>
 {
 const sch=[
- {h:'รพ.เมดพาร์ค',k:'MedPark',days:[1,2,4,5],t:'16.30–19.00 น.',p:'ศูนย์ศัลยกรรมระบบประสาท ชั้น 5 Counter D'},
- {h:'รพ.เมดพาร์ค',k:'MedPark',days:[6],t:'13.00–16.00 น.',p:'ศูนย์ศัลยกรรมระบบประสาท ชั้น 5 Counter D'},
- {h:'รพ.พญาไท 1',k:'พญาไท 1',days:[6],t:'9.00–13.00 น.',p:'สอบถามจุดตรวจกับเลขา'},
- {h:'รพ.กรุงเทพ',k:'กรุงเทพ',days:[0],t:'9.00–13.00 น.',p:'ศูนย์กระดูกสันหลัง'}
+ {h:'รพ.เมดพาร์ค',k:'MedPark',l:'https://www.medparkhospital.com/logo.svg',days:[1,2,4,5],t:'16.30–19.00 น.',p:'ศูนย์ศัลยกรรมระบบประสาท ชั้น 5 Counter D'},
+ {h:'รพ.เมดพาร์ค',k:'MedPark',l:'https://www.medparkhospital.com/logo.svg',days:[6],t:'13.00–16.00 น.',p:'ศูนย์ศัลยกรรมระบบประสาท ชั้น 5 Counter D'},
+ {h:'รพ.พญาไท 1',k:'พญาไท 1',l:'https://pyt-storage.sgp1.cdn.digitaloceanspaces.com/wp-content/uploads/2023/04/pyt_logo.svg',days:[6],t:'9.00–13.00 น.',p:'สอบถามจุดตรวจกับเลขา'},
+ {h:'รพ.กรุงเทพ',k:'กรุงเทพ',l:'https://static.bangkokhospital.com/uploads/2024/04/BGHlogo.svg',days:[0],t:'9.00–13.00 น.',p:'ศูนย์กระดูกสันหลัง'}
 ];
 const dn=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
 const ds=['อา','จ','อ','พ','พฤ','ศ','ส'];
 const now=new Date(),wd=now.getDay();
 const at=d=>sch.filter(s=>s.days.includes(d));
 const dayTxt=s=>s.days.map(d=>ds[d]+'.').join(' ');
-document.getElementById('rows').innerHTML=sch.map(s=>`<tr class="${s.days.includes(wd)?'today':''}"><td><span class="hosp"><span class="hb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V7l8-4 8 4v14z" fill="#eaf4fd" stroke="#1f6fd1" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.5 8.5h3v2.5H16v3h-2.5v2.5h-3V14H8v-3h2.5z" fill="#1f6fd1"/></svg><i>${s.k}</i></span><b>${s.h}</b></span></td><td>${dayTxt(s)}</td><td>${s.t}</td><td>${s.p}</td></tr>`).join('');
+document.getElementById('rows').innerHTML=sch.map(s=>`<tr class="${s.days.includes(wd)?'today':''}"><td><span class="hosp"><span class="hb">${s.l?`<img src="${s.l}" alt="โลโก้ ${s.h}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<svg viewBox="0 0 24 24"><path d="M4 21V7l8-4 8 4v14z" fill="#eaf4fd" stroke="#1f6fd1" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.5 8.5h3v2.5H16v3h-2.5v2.5h-3V14H8v-3h2.5z" fill="#1f6fd1"/></svg><i>${s.k}</i></span><b>${s.h}</b></span></td><td>${dayTxt(s)}</td><td>${s.t}</td><td>${s.p}</td></tr>`).join('');
 const fmt=now.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long'});
 const td=at(wd);
 document.getElementById('tdate').textContent='วันนี้ '+fmt;
