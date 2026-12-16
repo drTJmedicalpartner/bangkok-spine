@@ -27,8 +27,15 @@
 <style>
 .dhero{background:linear-gradient(180deg,#e2effc,#f7fbff 70%,#ffffff);position:relative;overflow:hidden}
 .dhero::after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:linear-gradient(90deg,#111 0 33.3%,#dd0000 0 66.6%,#ffce00 0)}
-.dhero .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:center}
-.portrait{aspect-ratio:4/5;box-shadow:0 18px 40px rgba(15,42,74,.16);border-radius:24px;background:linear-gradient(160deg,#d6e8fb,#a9cbef);position:relative;overflow:hidden;display:grid;place-items:end center}
+.dhero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.portrait{margin:0;aspect-ratio:4/5;box-shadow:0 24px 50px rgba(15,42,74,.2);border-radius:28px;background:linear-gradient(160deg,#d6e8fb,#a9cbef);position:relative;overflow:hidden}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.portrait figcaption{position:absolute;left:18px;bottom:18px;right:18px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--ink)}
+.portrait figcaption b{font-family:Prompt,sans-serif;font-size:15px;display:block}
+.portrait .fl{flex:none;width:28px;height:18px;border-radius:3px;background:linear-gradient(#111 0 33.3%,#dd0000 0 66.6%,#ffce00 0)}
+.orfig{margin:22px 0 0}
+.orfig img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:20px;box-shadow:0 14px 34px rgba(15,42,74,.14)}
+.orfig figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 .portrait svg{width:78%;height:auto}
 .portrait .cap{position:absolute;left:16px;top:16px;background:rgba(0,0,0,.35);color:#fff;font-size:13px;padding:4px 10px;border-radius:999px}
 .dhero p{color:var(--soft);font-size:18px}
@@ -36,12 +43,12 @@
 .facts div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
 .facts b{display:block;color:var(--blue);font-family:Prompt,sans-serif;font-size:26px;line-height:1.1}
 .facts span{font-size:14px;color:var(--soft)}
-@media(max-width:820px){.dhero .in{grid-template-columns:1fr}.portrait{max-width:360px;width:100%;margin:0 auto}}
+@media(max-width:820px){.dhero .in{grid-template-columns:1fr}.portrait{max-width:460px;width:100%;margin:0 auto}}
 @media(max-width:480px){.facts{grid-template-columns:1fr}}
 </style>
 <section class="band dhero">
  <div class="in">
-  <div class="portrait ph-big" role="img" aria-label="อาจารย์ นายแพทย์เทวเจษฎา ภาเรือง"></div>
+  <figure class="portrait"><img src="img/doctor-hero.webp" alt="อาจารย์ นายแพทย์เทวเจษฎา ภาเรือง" width="720" height="900"><figcaption><span class="fl" aria-hidden="true"></span><span><b>อ.นพ.เทวเจษฎา ภาเรือง</b>อนุปริญญาผ่าตัดกระดูกสันหลัง TUM เยอรมนี</span></figcaption></figure>
   <div>
    <span class="tag">ประสาทศัลยแพทย์ ด้านกระดูกสันหลังและสมอง</span>
    <h1 style="margin-top:14px">อาจารย์ นายแพทย์เทวเจษฎา ภาเรือง</h1>
@@ -95,6 +102,7 @@
    <span class="tag">สิ่งที่ได้จากเยอรมนี</span>
    <h2 style="margin-top:12px">มาตรฐานการผ่าตัดกระดูกสันหลังแบบยุโรป ที่ใส่ใจทั้งความแม่นยำและการฟื้นตัว</h2>
    <p class="muted">อาจารย์จบอนุปริญญาผ่าตัดกระดูกสันหลัง Technical University of Munich ซึ่งเป็นโรงเรียนแพทย์ชั้นนำของเยอรมนี แล้วนำแนวทางนี้มาใช้กับการตัดสินใจรักษาผู้ป่วยแต่ละราย</p>
+   <figure class="orfig"><img src="img/doctor-or.webp" alt="อ.นพ.เทวเจษฎา ในชุดผ่าตัด" width="1050" height="700" loading="lazy"><figcaption>อาจารย์ในห้องผ่าตัด พร้อมอุปกรณ์ผ่าตัดส่องกล้อง</figcaption></figure>
   </div>
   <div class="de-pts">
    <div><b>เลือกวิธีที่บาดเจ็บน้อยที่สุด</b>ผ่าตัดส่องกล้องเอ็นโดสโคปหรือกล้องจุลทรรศน์ เมื่อเหมาะกับโรคและกายวิภาคของผู้ป่วย</div>
